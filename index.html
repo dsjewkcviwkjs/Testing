@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <title>Web Saya</title>
+
+  <!-- Link ke CSS -->
+  <link rel="stylesheet" href="style.css">
+
+  <!-- Font Awesome untuk ikon -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+  <!-- Checkbox buat toggle sidebar -->
+  <input type="checkbox" id="check">
+  <label for="check">
+    <i class="fas fa-bars" id="btn"></i>
+    <i class="fas fa-times" id="cancel"></i>
+  </label>
+
+  <!-- Sidebar -->
+  <div class="sidebar">
+    <header>Store App</header>
+    <ul>
+      <li><a href="#" onclick="showSection('beranda')"><i class="fas fa-qrcode"></i> Beranda</a></li>
+      <li><a href="#" onclick="showSection('allproduk')"><i class="fas fa-box"></i> All Produk</a></li>
+      <li><a href="#" onclick="showSection('kategori')"><i class="fas fa-list"></i> Kategori</a></li>
+      <li><a href="#" onclick="showSection('event')"><i class="fas fa-bullhorn"></i> Event</a></li>
+      <li><a href="#" onclick="showSection('about')"><i class="fas fa-info-circle"></i> About</a></li>
+      <li><a href="#" onclick="showSection('services')"><i class="fas fa-cogs"></i> Services</a></li>
+      <li><a href="#" onclick="showSection('contact')"><i class="fas fa-envelope"></i> Contact</a></li>
+    </ul>
+  </div>
+
+  <!-- Konten -->
+  <section id="beranda" class="content active">
+    <h1>Selamat Datang di Store App</h1>
+    <p>Ini adalah halaman beranda. Aplikasi ini menampilkan contoh sidebar responsif dengan efek background.</p>
+  </section>
+
+  <section id="allproduk" class="content">
+    <h1>All Produk</h1>
+    <div class="produk-grid">
+      <div class="produk-card">
+        <img src="img/bg.jpg" alt="Produk 1">
+        <h3>Produk 1</h3>
+        <p>Rp50.000</p>
+        <button>Beli</button>
+      </div>
+      <div class="produk-card">
+        <img src="img/bg.jpg" alt="Produk 2">
+        <h3>Produk 2</h3>
+        <p>Rp75.000</p>
+        <button>Beli</button>
+      </div>
+      <div class="produk-card">
+        <img src="img/bg.jpg" alt="Produk 3">
+        <h3>Produk 3</h3>
+        <p>Rp100.000</p>
+        <button>Beli</button>
+      </div>
+      <div class="produk-card">
+        <img src="img/bg.jpg" alt="Produk 4">
+        <h3>Produk 4</h3>
+        <p>Rp120.000</p>
+        <button>Beli</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="kategori" class="content">
+    <h1>Kategori</h1>
+    <ul>
+      <li>Elektronik</li>
+      <li>Fashion</li>
+      <li>Aksesoris</li>
+      <li>Software</li>
+      <li>Jasa Desain</li>
+    </ul>
+  </section>
+
+  <section id="event" class="content">
+    <h1>Event & Promo</h1>
+    <div class="event-card">
+      <h3>Promo Merdeka</h3>
+      <p>Diskon 50% untuk semua produk!</p>
+    </div>
+    <div class="event-card">
+      <h3>Workshop CSS Animation</h3>
+      <p>Belajar animasi CSS gratis!</p>
+    </div>
+  </section>
+
+  <section id="about" class="content">
+    <h1>About</h1>
+    <p>Website ini dibuat untuk mendemonstrasikan efek CSS pada gambar. Dibuat oleh siswa SMK jurusan RPL sebagai bagian dari pembelajaran HTML & CSS.</p>
+    <img src="img/bg.jpg" class="about-img" alt="About">
+  </section>
+
+  <section id="services" class="content">
+    <h1>Services</h1>
+    <ul>
+      <li><i class="fas fa-code"></i> Pembuatan Website</li>
+      <li><i class="fas fa-paint-brush"></i> Jasa Desain Grafis</li>
+      <li><i class="fas fa-gamepad"></i> Pembuatan Game Interaktif</li>
+      <li><i class="fas fa-headset"></i> Konsultasi IT</li>
+    </ul>
+  </section>
+
+  <section id="contact" class="content">
+    <h1>Contact</h1>
+    <form>
+      <input type="text" placeholder="Nama" required>
+      <input type="email" placeholder="Email" required>
+      <textarea placeholder="Pesan" required></textarea>
+      <button type="submit">Kirim</button>
+    </form>
+    <p><i class="fas fa-map-marker-alt"></i> SMK Negeri RPL</p>
+    <p><i class="fas fa-phone"></i> 0812-3456-7890</p>
+    <p><i class="fas fa-envelope"></i> store@app.com</p>
+  </section>
+
+  <!-- Script buat switch konten -->
+  <script>
+    function showSection(id) {
+      document.querySelectorAll('.content').forEach(sec => sec.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+    }
+  </script>
+</body>
+</html>
